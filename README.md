@@ -65,16 +65,17 @@ AsyncStorage is the source of truth. `storageService.mutateVisits` serializes th
 
 Automatic sync makes up to three total attempts per visit: the original request, then retries after 500 ms and 1,000 ms. A failed visit stays on the device after the third attempt. Manual retry resets that visit's counter and makes one request; this keeps a user-initiated retry bounded and immediately understandable. Pending records are scanned without filtering by date.
 
-## Demonstrating mock failures
+## Development-Only Sync Testing
 
-In a development build, expand **DEV · Sync testing** on the Today's Visits screen. These controls are compiled into the UI only when React Native's `__DEV__` is true and are not shown in release builds:
+The **DEV · Sync testing** controls let evaluators verify synchronization and retry behavior without modifying the source code. On the Today's Visits screen in a development build, expand the **DEV · Sync testing** panel. It is rendered only when React Native's `__DEV__` is true and is excluded from release builds.
 
-- **Normal sync** clears simulated failures and starts sync for pending visits.
-- **Fail next 1** fails the next request; the automatic retry should then succeed.
-- **Fail next 3** fails all three automatic attempts for one visit, leaving it Failed for manual retry.
-- **Reset failures** clears the counter without starting synchronization.
+To demonstrate the flows, first make sure there are no other pending visits, choose a failure option, then create one visit:
 
-For a clear test, first ensure existing visits are synced and no other pending visit can consume the simulated failures. Create one visit after choosing a failure option. The counter is in-memory and resets on app restart. This stub does not send data to a server or simulate server-side idempotency.
+- **Fail next 1** fails its first request; automatic retry should then sync it successfully.
+- **Fail next 3** fails all three automatic attempts and leaves the visit Failed. Tap **Retry sync** on that visit to recover it with a fresh request.
+- **Reset failures** clears any remaining simulated failures without starting sync. **Normal sync** also clears failures and starts syncing pending visits.
+
+The failure counter is in-memory and resets when the app restarts. The local mock does not send data to a server or simulate server-side idempotency.
 
 If connectivity drops during a mock request, the visit returns to Pending and is eligible after connectivity returns. The mock itself cannot model whether a real server accepted a request before the connection dropped.
 

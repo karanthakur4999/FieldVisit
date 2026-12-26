@@ -1,0 +1,8 @@
+<resources>
+    <style name="LaunchTheme" parent="AppTheme">
+        <item name="android:windowBackground">@color/fieldvisit_splash_background</item>
+        <item name="android:windowSplashScreenBackground">@color/fieldvisit_splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/fieldvisit_splash_background</item>
+    </style>
+</resources>
